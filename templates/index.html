@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NeuraChat AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta name="description" content="NeuraChat AI — locally-run Groq-backed chatbot">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#62d6ff" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#4a94ff" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+              <path class="logo-shell" d="M16 22 C16 14.3 22.3 8 30 8 H44 C51.7 8 58 14.3 58 22 V36 C58 43.7 51.7 50 44 50 H34 L26 58 V50 H30 C22.3 50 16 43.7 16 36 Z"/>
+              <path class="logo-tail" d="M44 38 L52 38 L52 34"/>
+              <path class="logo-face" d="M23 32 Q28 26 33 32"/>
+              <circle class="logo-eye left" cx="26" cy="24" r="3"/>
+              <circle class="logo-eye right" cx="38" cy="24" r="3"/>
+              <path class="logo-mouth" d="M26 36 C29 41 35 41 38 36"/>
+            </svg>
+          </span>
+          <h2>NeuraChat AI</h2>
+        </div>
+
+        <button id="newChatBtn" class="btn new-chat"><i class="fa-solid fa-plus"></i><span>New chat</span></button>
+
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" placeholder="Search chats..." />
+        </div>
+
+        <div class="upload-actions">
+          <label class="btn upload-action">
+            <i class="fa-solid fa-file-arrow-up"></i>
+            <span>Choose Files</span>
+            <input id="fileInput" type="file" multiple accept=".py,.java,.cpp,.c,.html,.css,.js,.json,.txt,.md,.pdf,.docx,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.gif,.webp" hidden>
+          </label>
+          <label class="btn upload-action">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>Choose Folder</span>
+            <input id="folderInput" type="file" webkitdirectory directory multiple accept=".py,.java,.cpp,.c,.html,.css,.js,.json,.txt,.md,.pdf,.docx,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.gif,.webp" hidden>
+          </label>
+        </div>
+
+        <div class="section-title">Recent chats</div>
+        <div id="historyList" class="history-list"></div>
+
+        <div class="sidebar-actions">
+          <button id="pinChatBtn" class="btn action"><i class="fa-solid fa-thumbtack"></i><span>Pin Chat</span></button>
+          <button id="deleteChatBtn" class="btn action"><i class="fa-solid fa-trash"></i><span>Delete Chat</span></button>
+          <button id="deleteAllBtn" class="btn action danger"><i class="fa-solid fa-trash-can"></i><span>Delete All</span></button>
+        </div>
+
+        <div class="pinned-title">Pinned</div>
+        <div id="pinnedChats" class="pinned-list"></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>NeuraChat AI</h1>
+            <p class="subtitle">Your intelligent AI assistant</p>
+          </div>
+          <div class="top-actions">
+            <button id="themeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div id="chatBox" class="chat-box" aria-live="polite"></div>
+
+          <div class="composer">
+            <textarea id="userInput" placeholder="Message NeuraChat AI..." rows="1"></textarea>
+            <div class="composer-right">
+              <button id="sendBtn" class="send-btn" title="Send"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- libs: marked + DOMPurify for safe Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ce7ff"/>
+      <stop offset="50%" stop-color="#3b8cff"/>
+      <stop offset="100%" stop-color="#9b5cff"/>
+    </linearGradient>
+    <linearGradient id="panelGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102037"/>
+      <stop offset="100%" stop-color="#060b1a"/>
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ce7ff" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#4ce7ff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4ce7ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="none"/>
+
+  <circle cx="512" cy="410" r="286" fill="url(#haloGlow)" opacity="0.7">
+    <animate attributeName="opacity" values="0.35;0.75;0.35" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <g opacity="0.95" filter="url(#strongGlow)">
+    <circle cx="512" cy="410" r="240" fill="none" stroke="url(#neonBlue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="8 16">
+      <animateTransform attributeName="transform" type="rotate" from="0 512 410" to="360 512 410" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="512" cy="410" r="205" fill="none" stroke="#73f5ff" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+
+  <g filter="url(#softGlow)">
+    <g transform="translate(0 0)">
+      <animateTransform attributeName="transform" type="scale" values="1;1.025;1" dur="3.2s" repeatCount="indefinite" additive="sum"/>
+      <rect x="302" y="178" width="420" height="280" rx="64" fill="url(#panelGlow)" stroke="url(#neonBlue)" stroke-width="8"/>
+      <rect x="338" y="214" width="348" height="176" rx="44" fill="#07111f" stroke="#4ce7ff" stroke-opacity="0.3" stroke-width="3"/>
+      <path d="M512 160 L512 120" stroke="url(#neonBlue)" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="512" cy="104" r="18" fill="#4ce7ff" filter="url(#softGlow)"/>
+      <circle cx="512" cy="104" r="38" fill="none" stroke="url(#neonBlue)" stroke-width="3" stroke-opacity="0.6"/>
+
+      <path d="M384 280 L428 280" stroke="#60efff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M596 280 L640 280" stroke="#60efff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M400 318 L468 318" stroke="#6f93ff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M556 318 L624 318" stroke="#6f93ff" stroke-width="5" stroke-linecap="round"/>
+
+      <rect x="400" y="264" width="224" height="108" rx="32" fill="#030914" stroke="#3b8cff" stroke-opacity="0.6" stroke-width="4"/>
+      <circle cx="456" cy="320" r="16" fill="#4ce7ff" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="1;0.15;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="568" cy="320" r="16" fill="#4ce7ff" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="1;0.15;1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="456" y="352" width="112" height="9" rx="4.5" fill="url(#neonBlue)" opacity="0.85"/>
+      <path d="M470 290 C494 304 520 304 544 290" stroke="#8e6dff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+
+      <path d="M672 260 L756 220" stroke="#4ce7ff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M756 220 L780 194" stroke="#9b5cff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M756 220 L756 172" stroke="#4ce7ff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="756" cy="220" r="9" fill="#4ce7ff"/>
+
+      <g transform="translate(752 220)">
+        <rect x="0" y="0" width="128" height="92" rx="28" fill="#060d1a" stroke="url(#neonBlue)" stroke-width="6"/>
+        <path d="M20 28 L56 28" stroke="#4ce7ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20 52 L88 52" stroke="#7a5dff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20 74 L72 74" stroke="#4ce7ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 28 L100 74" stroke="#4ce7ff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M92 22 L114 22" stroke="#4ce7ff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <g fill="#4ce7ff" opacity="0.8" filter="url(#softGlow)">
+    <circle cx="250" cy="282" r="6">
+      <animate attributeName="cy" values="282;268;282" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="250" r="5">
+      <animate attributeName="cy" values="250;232;250" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.95;0.4" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="780" cy="424" r="4.5">
+      <animate attributeName="cx" values="780;798;780" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="236" cy="432" r="5">
+      <animate attributeName="cy" values="432;408;432" dur="4.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.25;0.85;0.25" dur="4.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g stroke="#4ce7ff" stroke-width="3" stroke-linecap="round" opacity="0.7" filter="url(#softGlow)">
+    <path d="M232 588 C322 560 402 546 490 542"/>
+    <path d="M540 542 C642 540 708 532 792 496"/>
+    <path d="M280 660 C368 642 436 634 520 632"/>
+  </g>
+
+  <text x="512" y="900" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="2" fill="#f4fbff">
+    NeuraChat AI
+  </text>
+  <text x="512" y="900" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="2" fill="url(#neonBlue)" opacity="0.35" filter="url(#softGlow)">
+    NeuraChat AI
+  </text>
+</svg>
